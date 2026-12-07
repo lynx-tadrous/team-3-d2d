@@ -19,3 +19,34 @@ document.addEventListener('keydown', function (e) {
         hamburger.focus();
     }
 });
+
+// Shared navigation and newsletter
+(function () {
+    const menu = document.getElementById('site-nav');
+    const button = document.getElementById('hamburger');
+    const desktopMenu = window.matchMedia('(min-width: 48em)');
+
+    function closeMenu() {
+        document.body.classList.remove('show');
+        button.setAttribute('aria-expanded', 'false');
+    }
+
+    if (menu && button) {
+        menu.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                closeMenu();
+            }
+        });
+        desktopMenu.addEventListener('change', closeMenu);
+    }
+
+    const form = document.querySelector('.newsletter-form');
+    const status = document.querySelector('.newsletter-status');
+
+    if (form && status) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            status.textContent = 'Newsletter registration is not available yet.';
+        });
+    }
+})();
