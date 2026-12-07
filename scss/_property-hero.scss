@@ -3,4 +3,66 @@
 
 // Property hero — photo, title, price
 // Page: Property Details
-// Owner: ____
+// Owner: Matthew
+
+.property-hero {
+  position: relative;
+  min-height: 26rem;
+  display: grid;
+  overflow: hidden;
+  
+  @include mq-laptop {
+    min-height: 36rem;
+  }
+
+  &__bg {
+   grid-area: 1 / 1;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+  }
+
+
+&__scrim {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-end;
+    padding: $space-l 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.15) 38%,
+         rgba(0, 0, 0, 0.25) 60%,
+        rgba(0, 0, 0, 0.65) 100%
+);
+}
+
+&__content {
+    @include flex(column, space-between, flex-start, nowrap, $space-xs);
+    width: 100%;
+
+    @include mq-tab {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+    &__title {
+        @extend %flatten;
+        margin-top: $space-xs;
+        color: $color-light;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-weight: 500;
+        line-height: 1.1;
+    }
+
+
+
+    &__price {
+        @extend %flatten;
+        color: $color-light;
+        font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+        font-weight: 500;
+    }
+
+}
