@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lando | Where exceptional places become home</title>
-    <meta name="description" content="Lando brings together distinctive homes and investment properties, thoughtfully selected.">
+    <meta name="description"
+        content="Lando brings together distinctive homes and investment properties, thoughtfully selected.">
     <link rel="stylesheet" href="styles/styles.css">
     <script src="scripts/script.js" defer></script>
 </head>
+
 <body>
 
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +35,33 @@
 
         <!-- Hero — Owner: Lynx -->
         <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title"><span>Where exceptional</span> places become home</h1>
+            <div class="hero-content">
+                <h1 id="hero-title">
+                    <span class="hero-accent">Where exceptional</span>
+                    places become home
+                </h1>
+
+                <a class="button" href="#properties">
+                    View listing <span aria-hidden="true">→</span>
+                </a>
+
+                <p class="hero-rating">
+                    <span aria-hidden="true">★★★★★</span>
+                    <strong>4.9/5</strong>
+                    Built on 220+ verified experiences
+                </p>
+            </div>
+
+            <div class="hero-buildings" aria-hidden="true">
+                <img src="images/hero-building-800.webp"
+                    srcset="images/hero-building-800.webp 800w, images/hero-building-1600.webp 1600w"
+                    sizes="(min-width: 48em) 50vw, 100vw" alt="" width="1609" height="947">
+                <img class="hero-building-mirror" src="images/hero-building-800.webp"
+                    srcset="images/hero-building-800.webp 800w, images/hero-building-1600.webp 1600w" sizes="50vw"
+                    alt="" width="1609" height="947">
+            </div>
+
+            <a class="scroll-cue" href="#about">Scroll to discover</a>
         </section>
 
         <!-- About — Owner: Lynx -->
@@ -81,7 +110,8 @@
             <h2>Stay informed with market updates, new listings, exclusive insights &amp; more</h2>
             <label for="newsletter-email">Email address</label>
             <div class="newsletter-field">
-                <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <input id="newsletter-email" type="email" name="email" placeholder="you@example.com"
+                    autocomplete="email" required>
                 <button type="submit">Subscribe</button>
             </div>
         </form>
@@ -114,4 +144,5 @@
         </div>
     </footer>
 </body>
+
 </html>

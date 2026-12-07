@@ -2,5 +2,21 @@
 @use 'mixins' as *;
 
 // Buttons — primary (black), Subscribe (white), View listing
+.button {
+    @include flex($gap: $space-xs);
+    display: inline-flex;
+    padding: 0.75rem 1.25rem;
+    background-color: $color-text;
+    color: $color-light;
+    border-radius: 0.5rem;
+    font-size: $fs-small;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    #{$link-hover-selector} {
+        background-color: $color-primary-dark;
+    }
+}
 // Page: All pages
 // Owner: ____
