@@ -35,9 +35,8 @@
 
                      &__badge {
                         position: absolute;
-                        top: $space-s;
-                        left: $space-s;
-                    
+                        top: 0.75rem; // 12px, from the mockup
+                        left: 0.75rem;
                      }
 
 
@@ -91,3 +90,18 @@
 
                      }
 
+
+// "For sale" pill — black with white text (Figma: 16px Medium, 3px / 10px padding)
+.badge {
+    display: inline-block;
+    padding: 0.1875rem 0.625rem;
+    border-radius: $radius-pill;
+    font-size: $fs-small;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.badge--dark {
+    background-color: $color-text;
+    color: $color-light;
+}

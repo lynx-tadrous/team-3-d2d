@@ -40,12 +40,22 @@
 &__content {
     @include flex(column, space-between, flex-start, nowrap, $space-xs);
     width: 100%;
+    max-width: calc(80rem + 2 * #{$padding}); // 1280px of text, lines up with the header in the mockup
 
     @include mq-tab {
         flex-direction: row;
         align-items: flex-end;
     }
 }
+
+    // Bigger "For sale" pill in the hero (Figma: 6px / 20px padding, 18px on desktop)
+    .badge {
+        padding: 0.375rem 1.25rem;
+
+        @include mq-laptop {
+            font-size: $fs-body;
+        }
+    }
 
     &__title {
         @extend %flatten;
