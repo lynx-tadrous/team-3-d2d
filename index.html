@@ -11,28 +11,31 @@
     <script src="scripts/properties.js" defer></script>
     <script src="scripts/script.js" defer></script>
 </head>
-
-<body>
+<body id="top">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <a class="logo" href="index.html">LANDO<sup>®</sup></a>
-        <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="site-nav">
-            <span class="screen-reader-text">Menu</span>
-            <span class="bar" aria-hidden="true"></span>
-        </button>
-        <nav id="site-nav" aria-label="Main">
-            <ul>
-                <li><a href="index.html#about" aria-current="page">About</a></li>
-                <li><a href="index.html#properties">Listing</a></li>
-                <li><a href="index.html#blog">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <a class="header-logo" href="index.html" aria-label="Lando home">LANDO<span class="logo-mark" aria-hidden="true">®</span></a>
+
+            <button class="menu-toggle hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="menu-text">Menu</span>
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+            <nav class="main-navigation" id="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#properties">Listing</a></li>
+                    <li><a href="index.html#blog">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
 
         <!-- Hero — Owner: Lynx -->
         <section class="hero" aria-labelledby="hero-title">
@@ -390,41 +393,49 @@
     </main>
 
     <footer class="site-footer">
-        <form class="newsletter" action="#" method="post">
-            <h2>Stay informed with market updates, new listings, exclusive insights &amp; more</h2>
-            <label for="newsletter-email">Email address</label>
-            <div class="newsletter-field">
-                <input id="newsletter-email" type="email" name="email" placeholder="you@example.com"
-                    autocomplete="email" required>
-                <button type="submit">Subscribe</button>
-            </div>
-        </form>
+        <div class="footer-content">
+            <nav class="footer-links" aria-label="Footer navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#properties">Listing</a></li>
+                    <li><a href="index.html#blog">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-        <nav aria-label="Footer">
-            <ul>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#properties">Listing</a></li>
-                <li><a href="index.html#blog">Blog</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+            <section class="newsletter" aria-labelledby="newsletter-title">
+                <h2 id="newsletter-title">Stay in the loop with LANDO.</h2>
+                <p>Discover new homes and the latest updates.</p>
 
-        <ul class="social">
-            <li><a href="#0">Facebook</a></li>
-            <li><a href="#0">Instagram</a></li>
-            <li><a href="#0">X</a></li>
-            <li><a href="#0">LinkedIn</a></li>
-            <li><a href="#0">YouTube</a></li>
-        </ul>
+                <form class="newsletter-form" method="post">
+                    <label for="newsletter-email">Email address</label>
+                    <div class="newsletter-input">
+                        <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                        <button type="submit">Sign up</button>
+                    </div>
+                    <p class="newsletter-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
 
-        <div class="footer-bar">
-            <p>&copy; 2026 Lando. All rights reserved.</p>
+            <nav class="footer-contact" aria-label="More information">
+                <ul>
+                    <li><a href="contact.html">Get in touch</a></li>
+                    <li><a href="property.html">Find a home</a></li>
+                    <li><a href="#top">Back to top ↑</a></li>
+                </ul>
+            </nav>
+
+            <p class="footer-logo" aria-hidden="true">LANDO</p>
+        </div>
+
+        <img class="footer-building" src="images/footer-building.webp" alt="" width="2200" height="1467">
+
+        <div class="footer-bottom">
+            <p>© 2026 LANDO. All rights reserved.</p>
             <address>123 Harbour Street, Vancouver, BC V6B 0A1</address>
-            <ul>
-                <li><a href="#0">Privacy policy</a></li>
-                <li><a href="#0">Terms &amp; conditions</a></li>
-                <li><a href="#0">Cookie policy</a></li>
-            </ul>
+            <a href="contact.html">Contact us</a>
+            <a href="#top">Back to top ↑</a>
         </div>
     </footer>
 </body>
