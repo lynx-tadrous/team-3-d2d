@@ -4,3 +4,81 @@
 // Where exceptional living begins — 3 location cards
 // Page: Home
 // Owner: Lynx
+// Sizes come from the Figma mockup (Home desktop 1920 / mobile 320)
+
+.locations {
+    @include flex($d: column, $gap: $space-l); // 48px
+    padding: 6rem 0.5rem; // 96px top and bottom
+
+    h2 {
+        @extend %section-title;
+        max-width: 28.25rem; // two lines on smaller screens
+
+        // One line from laptop up
+        @include mq-laptop {
+            max-width: none;
+        }
+    }
+
+    @include mq-tab {
+        padding-inline: $padding;
+    }
+}
+
+.locations-list {
+    @extend %flatten;
+    @include grid(1, $space-s); // 16px
+    width: 100%;
+    max-width: 36rem; // fills the phone width, stops growing on large phones
+    list-style: none;
+
+    @include mq-tab {
+        @include grid(3, $space-s);
+        max-width: 99.375rem; // 1590px
+    }
+
+    // Desktop: 416px cards spread across the row, as in the mockup
+    @include mq-desktop {
+        grid-template-columns: repeat(3, minmax(0, 26rem));
+        justify-content: space-between;
+    }
+}
+
+// Photo with a dark fade at the bottom so the white place name passes AAA
+.location-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: $radius; // 16px
+
+    img {
+        width: 100%;
+        aspect-ratio: 416 / 540;
+        object-fit: cover;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%);
+    }
+
+    h3 {
+        position: absolute;
+        right: 0;
+        bottom: $space-m; // 24px
+        left: 0;
+        z-index: 1;
+        margin: 0;
+        color: $color-light;
+        font-size: $fs-body; // 18px
+        font-weight: 500;
+        line-height: 1.56;
+        text-align: center;
+
+        @include mq-laptop {
+            bottom: 2rem; // 32px
+            font-size: $fs-card; // 24px
+        }
+    }
+}

@@ -29,3 +29,15 @@ a {
 .screen-reader-text {
     @extend %visually-hidden;
 }
+
+// Page-width wrapper — 1590px content with side padding (Figma Property Details)
+.container {
+    width: 100%;
+    max-width: calc(99.375rem + 2 * #{$padding}); // 1590px of content plus the side padding
+    margin-inline: auto;
+    padding-inline: 0.5rem; // 8px on mobile, as in the mockup
+
+    @include mq-tab {
+        padding-inline: $padding;
+    }
+}

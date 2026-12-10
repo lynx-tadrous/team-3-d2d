@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lando | Where exceptional places become home</title>
-    <meta name="description" content="Lando brings together distinctive homes and investment properties, thoughtfully selected.">
+    <meta name="description"
+        content="Lando brings together distinctive homes and investment properties, thoughtfully selected.">
     <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/properties.js" defer></script>
     <script src="scripts/script.js" defer></script>
 </head>
 <body id="top">
@@ -36,47 +39,356 @@
 
         <!-- Hero — Owner: Lynx -->
         <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title"><span>Where exceptional</span> places become home</h1>
+            <div class="hero-content">
+                <h1 id="hero-title">
+                    <span class="hero-accent">Where exceptional</span>
+                    places become home
+                </h1>
+
+                <a class="button" href="#properties">
+                    View listing <span aria-hidden="true">→</span>
+                </a>
+
+                <p class="hero-rating">
+                    <span aria-hidden="true">★★★★★</span>
+                    <strong>4.9/5</strong>
+                    Built on 220+ verified experiences
+                </p>
+            </div>
+
+            <div class="hero-buildings" aria-hidden="true">
+                <img src="images/hero-building-800.webp"
+                    srcset="images/hero-building-800.webp 800w, images/hero-building-1600.webp 1600w"
+                    sizes="(min-width: 48em) 50vw, 100vw" alt="" width="1609" height="947">
+                <img class="hero-building-mirror" src="images/hero-building-800.webp"
+                    srcset="images/hero-building-800.webp 800w, images/hero-building-1600.webp 1600w" sizes="50vw"
+                    alt="" width="1609" height="947">
+            </div>
+
+            <a class="scroll-cue" href="#about">Scroll to discover</a>
         </section>
 
         <!-- About — Owner: Lynx -->
         <section class="about" id="about" aria-labelledby="about-title">
-            <h2 id="about-title">Lando brings together distinctive homes and investment properties</h2>
+            <h2 id="about-title">Lando brings together distinctive homes and investment properties, thoughtfully selected for quality, location, design and long-term potential.</h2>
+
+            <ul class="about-images">
+                <li>
+                    <img src="images/about-courtyard-240.webp" srcset="images/about-courtyard-240.webp 240w, images/about-courtyard-480.webp 480w" sizes="(min-width: 69.25em) 228px, (min-width: 48em) 21vw, 40vw" alt="Courtyard lawn beside a long reflecting pool" width="480" height="632" loading="lazy">
+                </li>
+                <li>
+                    <img src="images/about-villa-pool-500.webp" srcset="images/about-villa-pool-500.webp 500w, images/about-villa-pool-1000.webp 1000w" sizes="(min-width: 69.25em) 492px, (min-width: 48em) 44vw, 80vw" alt="Two-storey white villa with a wood-lined overhang above a pool" width="1000" height="1316" loading="lazy">
+                </li>
+                <li>
+                    <img src="images/about-poolside-240.webp" srcset="images/about-poolside-240.webp 240w, images/about-poolside-480.webp 480w" sizes="(min-width: 69.25em) 228px, (min-width: 48em) 21vw, 40vw" alt="Glass-walled pavilion opening onto a narrow pool" width="480" height="632" loading="lazy">
+                </li>
+            </ul>
+
+            <ul class="about-stats">
+                <li>
+                    <span class="about-stat-number">12+</span>
+                    <p>Years of trusted real estate expertise.</p>
+                </li>
+                <li>
+                    <span class="about-stat-number">25+</span>
+                    <p>Remarkable places to live and invest.</p>
+                </li>
+                <li>
+                    <span class="about-stat-number">96%</span>
+                    <p>Trusted service, lasting client confidence.</p>
+                </li>
+            </ul>
         </section>
 
         <!-- Spaces worth coming home to — Owner: Lynx -->
         <section class="properties" id="properties" aria-labelledby="properties-title">
             <h2 id="properties-title">Spaces worth coming home to</h2>
+
+            <div class="properties-filter" role="group" aria-label="Show listings">
+                <button class="filter-button" type="button" data-filter="sale" aria-pressed="true">For sale</button>
+                <button class="filter-button" type="button" data-filter="rent" aria-pressed="false">For rent</button>
+            </div>
+
+            <div class="properties-grid">
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/villa-aurelia-hero-960.webp" srcset="images/villa-aurelia-hero-960.webp 960w, images/villa-aurelia-hero-1920.webp 1920w" sizes="(min-width: 48em) 33vw, 100vw" alt="Two-storey white villa with timber soffits above a long pool" width="1920" height="1280" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">Villa aurelia</a>
+                            </h3>
+                            <p class="property-card__price">$2.85M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: Mallorca · Spain</span>
+                            <span>3,950 sq</span>
+                            <span>4 Bed</span>
+                            <span>4 Bath</span>
+                        </p>
+                    </div>
+                </article>
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/maison-etoile-600.webp" srcset="images/maison-etoile-600.webp 600w, images/maison-etoile-1200.webp 1200w" sizes="(min-width: 48em) 33vw, 100vw" alt="Modern villa with stone and timber accents behind an infinity pool" width="1200" height="900" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">Maison etoile</a>
+                            </h3>
+                            <p class="property-card__price">$4.60M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: Paris, France</span>
+                            <span>4,280 sq</span>
+                            <span>5 Bed</span>
+                            <span>6 Bath</span>
+                        </p>
+                    </div>
+                </article>
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/mercer-house-600.webp" srcset="images/mercer-house-600.webp 600w, images/mercer-house-1200.webp 1200w" sizes="(min-width: 48em) 33vw, 100vw" alt="Low modern home with wide glazing set on a green lawn" width="1200" height="900" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">The mercer house</a>
+                            </h3>
+                            <p class="property-card__price">$3.25M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: London, UK</span>
+                            <span>3,120 sq</span>
+                            <span>4 Bed</span>
+                            <span>4 Bath</span>
+                        </p>
+                    </div>
+                </article>
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/villa-serenita-600.webp" srcset="images/villa-serenita-600.webp 600w, images/villa-serenita-1200.webp 1200w" sizes="(min-width: 48em) 33vw, 100vw" alt="Contemporary lakeside estate lit up at twilight" width="1200" height="675" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">Villa serenità</a>
+                            </h3>
+                            <p class="property-card__price">$6.75M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: Lake Como, Italy</span>
+                            <span>4,850 sq</span>
+                            <span>5 Bed</span>
+                            <span>6 Bath</span>
+                        </p>
+                    </div>
+                </article>
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/the-armitage-600.webp" srcset="images/the-armitage-600.webp 600w, images/the-armitage-1200.webp 1200w" sizes="(min-width: 48em) 33vw, 100vw" alt="Glass and concrete residence beside a lap pool" width="1200" height="675" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">The armitage</a>
+                            </h3>
+                            <p class="property-card__price">$3.90M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: New York, USA</span>
+                            <span>2,460 sq</span>
+                            <span>3 Bed</span>
+                            <span>3 Bath</span>
+                        </p>
+                    </div>
+                </article>
+                <article class="property-card" data-status="sale">
+                    <div class="property-card__media">
+                        <span class="badge badge--dark property-card__badge">For Sale</span>
+                        <img src="images/villa-facade-600.webp" srcset="images/villa-facade-600.webp 600w, images/villa-facade-1200.webp 1200w" sizes="(min-width: 48em) 33vw, 100vw" alt="White minimalist facade framed by palm trees" width="1200" height="783" loading="lazy">
+                    </div>
+                    <div class="property-card__body">
+                        <div class="property-card__header">
+                            <h3 class="property-card__title">
+                                <a href="property.html" class="property-card__link">Casa verano</a>
+                            </h3>
+                            <p class="property-card__price">$5.20M</p>
+                        </div>
+                        <p class="property-card__meta">
+                            <span>Location: Mallorca · Spain</span>
+                            <span>5,640 sq</span>
+                            <span>6 Bed</span>
+                            <span>7 Bath</span>
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="properties-empty" id="properties-empty" role="status" hidden>No rentals are listed right now. Check back soon or <a href="contact.html">tell us what you're looking for</a>.</p>
+
+            <a class="button properties-all" href="#properties">View all properties <span aria-hidden="true">→</span></a>
         </section>
 
         <!-- A more considered way to find home — Owner: Lynx -->
         <section class="why-us" aria-labelledby="why-title">
             <h2 id="why-title">A more considered way to find home</h2>
+
+            <ul class="why-us-cards">
+                <li class="why-us-card">
+                    <h3>Thoughtfully curated</h3>
+                    <p>We select properties for architecture, location, character, &amp; lasting value not simply market appeal.</p>
+                </li>
+                <li class="why-us-card">
+                    <h3>Personal by nature</h3>
+                    <p>Every search reflects your lifestyle, priority, vision, with carefully considered recommendations tailored to you.</p>
+                </li>
+                <li class="why-us-card">
+                    <h3>Expertise you can trust</h3>
+                    <p>From first search to final decision, we make every step clear, seamless, and confidently considered.</p>
+                </li>
+            </ul>
+
+            <img class="why-us-building" src="images/why-us-building-960.webp" srcset="images/why-us-building-960.webp 960w, images/why-us-building-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1577" loading="lazy">
         </section>
 
         <!-- Where exceptional living begins — Owner: Lynx -->
         <section class="locations" aria-labelledby="locations-title">
             <h2 id="locations-title">Where exceptional living begins</h2>
+
+            <ul class="locations-list">
+                <li class="location-card">
+                    <img src="images/location-amalfi-450.webp" srcset="images/location-amalfi-450.webp 450w, images/location-amalfi-900.webp 900w" sizes="(min-width: 48em) 30vw, 100vw" alt="Glass-walled pool house with loungers beside a turquoise pool" width="900" height="1168" loading="lazy">
+                    <h3>Amalfi Coast · Italy</h3>
+                </li>
+                <li class="location-card">
+                    <img src="images/location-mallorca-450.webp" srcset="images/location-mallorca-450.webp 450w, images/location-mallorca-900.webp 900w" sizes="(min-width: 48em) 30vw, 100vw" alt="White villa with timber panels under a large tree and blue sky" width="900" height="1168" loading="lazy">
+                    <h3>Mallorca · Spain</h3>
+                </li>
+                <li class="location-card">
+                    <img src="images/casa-verano-600.webp" srcset="images/casa-verano-600.webp 600w, images/casa-verano-1200.webp 1200w" sizes="(min-width: 48em) 30vw, 100vw" alt="Bright white villa with a shaded terrace, palms and a pool" width="1200" height="1799" loading="lazy">
+                    <h3>Côte d’Azur · France</h3>
+                </li>
+            </ul>
         </section>
 
         <!-- See the space. Feel the place. — Owner: Lynx -->
         <section class="showreel" aria-labelledby="showreel-title">
+            <img class="showreel-image" src="images/showreel-960.webp" srcset="images/showreel-960.webp 960w, images/showreel-1920.webp 1920w" sizes="100vw" alt="Villa at dusk with warm light glowing from the rooms onto a lit pool" width="1920" height="900" loading="lazy">
             <h2 id="showreel-title">See the space. Feel the place.</h2>
         </section>
 
         <!-- Trusted by those who know — Owner: Lynx -->
         <section class="testimonials" aria-labelledby="testimonials-title">
             <h2 id="testimonials-title">Trusted by those who know</h2>
+
+            <ul class="testimonials-list">
+                <li>
+                    <figure class="testimonial">
+                        <figcaption>
+                            <img src="images/avatar-alexander.webp" alt="" width="60" height="60" loading="lazy">
+                            <span><cite>Alexander Bennett</cite> International Buyer · Paris</span>
+                        </figcaption>
+                        <blockquote>
+                            <p>We weren’t simply shown properties. We were introduced to places that genuinely suited the way we wanted to live, with thoughtful guidance, remarkable options, and a truly personal approach.</p>
+                        </blockquote>
+                    </figure>
+                </li>
+                <li>
+                    <figure class="testimonial">
+                        <figcaption>
+                            <img src="images/avatar-sebastian.webp" alt="" width="60" height="60" loading="lazy">
+                            <span><cite>Sebastian Montgomery</cite> Property Investor · Milan</span>
+                        </figcaption>
+                        <blockquote>
+                            <p>Lando made every step feel remarkably smooth, combining thoughtful guidance, attention to detail, and exceptional service from the first viewing through completion, giving us confidence and peace.</p>
+                        </blockquote>
+                    </figure>
+                </li>
+            </ul>
         </section>
 
         <!-- Answers for your journey (shared FAQ) — Owner: ____ -->
         <section class="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Answers for your journey</h2>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>What type of properties does Lando represent?</summary>
+                    <p>We represent a curated selection of premium residences, architectural homes, villas, apartments, retreats, and investment properties across distinctive locations, each carefully chosen for exceptional design.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I arrange a private property viewing?</summary>
+                    <p>Yes. Get in touch through our contact page and a consultant will arrange an in-person or virtual viewing at a time that suits you.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you work with international buyers?</summary>
+                    <p>Absolutely. Many of our clients buy from abroad, and we guide them through local processes, trusted legal partners and remote viewings.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can Lando help me find an off-market property?</summary>
+                    <p>Yes. Through our private network we can introduce you to homes that are not publicly listed, matched to your brief.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you assist with property investment?</summary>
+                    <p>We do. Our team can advise on location, rental potential and long-term value to help you build a considered portfolio.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I begin my property search?</summary>
+                    <p>Tell us what you are looking for through our contact form, and we will follow up with a short call to understand your needs.</p>
+                </details>
+            </div>
         </section>
 
         <!-- Discover the art of considered living — Owner: Lynx -->
         <section class="blog" id="blog" aria-labelledby="blog-title">
             <h2 id="blog-title">Discover the art of considered living</h2>
+
+            <div class="blog-list">
+                <article class="blog-card">
+                    <img src="images/blog-architecture-600.webp" srcset="images/blog-architecture-600.webp 600w, images/blog-architecture-1200.webp 1200w" sizes="(min-width: 48em) 30vw, 100vw" alt="Low white home with a long reflecting pool and a green lawn" width="1200" height="810" loading="lazy">
+                    <div class="blog-card-body">
+                        <p class="blog-tag">Architecture</p>
+                        <h3>How timeless architecture is shaping the future of luxury</h3>
+                        <p class="blog-meta">
+                            <img src="images/avatar-ethan.webp" alt="" width="40" height="40" loading="lazy">
+                            <span>Ethan Cole</span>
+                            <time datetime="2026-08-16">Aug 16, 2026</time>
+                        </p>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="images/blog-investment-600.webp" srcset="images/blog-investment-600.webp 600w, images/blog-investment-1200.webp 1200w" sizes="(min-width: 48em) 30vw, 100vw" alt="Pool house with floor-to-ceiling glass beside a turquoise pool" width="1200" height="810" loading="lazy">
+                    <div class="blog-card-body">
+                        <p class="blog-tag">Investment</p>
+                        <h3>What truly makes an exceptional property valuable over time</h3>
+                        <p class="blog-meta">
+                            <img src="images/avatar-alexander.webp" alt="" width="40" height="40" loading="lazy">
+                            <span>James Carter</span>
+                            <time datetime="2026-08-11">Aug 11, 2026</time>
+                        </p>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="images/villa-facade-600.webp" srcset="images/villa-facade-600.webp 600w, images/villa-facade-1200.webp 1200w" sizes="(min-width: 48em) 30vw, 100vw" alt="White minimalist villa framed by palm trees under a blue sky" width="1200" height="783" loading="lazy">
+                    <div class="blog-card-body">
+                        <p class="blog-tag">Destinations</p>
+                        <h3>Discovering the destinations shaping new era of exceptional living</h3>
+                        <p class="blog-meta">
+                            <img src="images/avatar-oliver.webp" alt="" width="40" height="40" loading="lazy">
+                            <span>Oliver Hayes</span>
+                            <time datetime="2026-08-13">Aug 13, 2026</time>
+                        </p>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
 
@@ -127,4 +439,5 @@
         </div>
     </footer>
 </body>
+
 </html>

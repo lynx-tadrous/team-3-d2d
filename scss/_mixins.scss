@@ -60,3 +60,17 @@
     outline: 2px solid $color-primary;
     outline-offset: 3px;
 }
+
+// Section heading used across the Home sections — 42px on mobile, 56px from tablet
+%section-title {
+    margin: 0;
+    font-size: $fs-heading-mobile;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: center;
+
+    @include mq-tab {
+        font-size: $fs-heading;
+        line-height: 1.07; // 60px
+    }
+}

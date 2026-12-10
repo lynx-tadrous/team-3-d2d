@@ -1,6 +1,113 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Trusted by those who know
+// Trusted by those who know — 2 quotes
 // Page: Home
 // Owner: Lynx
+
+.testimonials {
+    @include flex($d: column, $gap: $space-l); // 48px
+    padding: 2.8125rem 0.625rem; // 45px / 10px on mobile
+
+    h2 {
+        @extend %section-title;
+        max-width: 25.375rem; // two lines on smaller screens
+
+        // One line from laptop up
+        @include mq-laptop {
+            max-width: none;
+        }
+    }
+
+    @include mq-tab {
+        padding: 6rem $padding; // 96px
+    }
+}
+
+.testimonials-list {
+    @extend %flatten;
+    @include grid(1, $space-s); // 16px
+    width: 100%;
+    max-width: 30rem;
+    list-style: none;
+
+    @include mq-laptop {
+        @include grid(2, $space-xl);
+        max-width: 98.875rem; // 1582px
+    }
+}
+
+.testimonial {
+    @include flex($d: column, $jc: space-between, $ai: flex-start, $gap: $space-m);
+    height: 100%;
+    margin: 0;
+    padding: $space-s; // 16px on mobile
+    border-radius: $radius;
+    background-color: $color-surface;
+
+    @include mq-laptop {
+        gap: 6rem; // 96px
+        padding: 2rem; // 32px
+    }
+
+    // Avatar, name and role
+    figcaption {
+        @include flex($jc: flex-start, $gap: $space-s);
+    }
+
+    figcaption img {
+        width: 2.5rem; // 40px on mobile
+        height: 2.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+
+        @include mq-laptop {
+            width: 3.75rem; // 60px
+            height: 3.75rem;
+        }
+    }
+
+    figcaption span {
+        @include flex($d: column, $ai: flex-start, $gap: 0.25rem);
+        color: $color-text-muted-surface; // role in grey, AAA on the light card
+        font-size: $fs-small;
+        line-height: 1.5;
+
+        @include mq-laptop {
+            font-size: $fs-body;
+        }
+    }
+
+    cite {
+        color: $color-text;
+        font-size: 1.25rem; // 20px
+        font-style: normal;
+        font-weight: 500;
+        line-height: 1.6;
+
+        &::before {
+            content: "— ";
+        }
+
+        @include mq-laptop {
+            font-size: $fs-card; // 24px
+        }
+    }
+
+    blockquote {
+        @extend %flatten;
+    }
+
+    blockquote p {
+        @extend %flatten;
+        color: $color-text-muted-surface;
+        font-size: $fs-body; // 18px
+        font-weight: 500;
+        line-height: 1.4;
+
+        @include mq-laptop {
+            font-size: $fs-subheading; // 28px
+            line-height: 1.29; // 36px
+        }
+    }
+}

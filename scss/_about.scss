@@ -4,3 +4,154 @@
 // About — intro + stats (12+, 25+, 96%)
 // Page: Home
 // Owner: Lynx
+// Sizes come from the Figma mockup (Home desktop 1920 / mobile 320)
+
+.about {
+    @include flex($d: column, $gap: 0.75rem); // 12px on mobile
+    padding: $space-xl 0.5rem; // 8px sides on mobile
+    background-color: $color-light;
+    text-align: center;
+
+    h2 {
+        @extend %flatten;
+        max-width: 67.5rem; // 1080px
+        font-size: 1.875rem; // 30px
+        line-height: 1.2; // 36px
+        letter-spacing: -0.04em;
+
+        @include mq-tab {
+            font-size: $fs-heading; // 56px
+            line-height: 1.07; // 60px
+        }
+    }
+
+    @include mq-tab {
+        gap: 5rem; // 80px between heading, photos and stats
+        padding: 6rem $padding; // 96px top and bottom
+    }
+}
+
+// Three oval photos
+.about-images {
+    @extend %flatten;
+    @include flex($d: column, $ai: flex-start, $gap: 0);
+    width: 100%;
+    max-width: 36rem; // fills the phone width; stops growing on large phones
+    list-style: none;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 228 / 300;
+        border-radius: 50%; // turns the portrait photo into an oval
+        object-fit: cover;
+    }
+
+    // Mobile: small left, big right, small centre-left
+    li {
+        width: 38.9%; // 118px of 303
+
+        &:nth-child(2) {
+            width: 83.8%; // 254px
+            align-self: flex-end;
+        }
+
+        &:nth-child(3) {
+            margin-top: 0.9375rem; // 15px
+            margin-left: 19.1%; // 58px
+        }
+    }
+
+    // Tablet and up: one row, shares of the 1108px row (228 + 80 + 492 + 80 + 228)
+    @include mq-tab {
+        flex-direction: row;
+        justify-content: center;
+        gap: 7.2%; // 80px
+        max-width: 69.25rem; // 1108px
+
+        li {
+            width: 20.6%; // 228px
+
+            // small left oval lines up with the top, right one with the bottom
+            &:nth-child(2) {
+                width: 44.4%; // 492px
+                align-self: flex-start;
+            }
+
+            &:nth-child(3) {
+                margin: 0;
+                align-self: flex-end;
+            }
+        }
+    }
+}
+
+// Stats — number beside its label at every size
+.about-stats {
+    @extend %flatten;
+    @include flex($d: column, $ai: flex-start, $gap: $space-m); // 24px, keeps the three stats reading as one group
+    width: auto; // shrinks to fit, so the stacked stats sit centred on mobile
+    padding-top: 2.4375rem; // 39px, space above the first stat on mobile
+    list-style: none;
+    text-align: left;
+
+    li {
+        @include flex($jc: flex-start, $gap: 0.75rem); // 12px, centred vertically
+    }
+
+    p {
+        @extend %flatten;
+        max-width: 12.0625rem; // 193px
+        font-size: $fs-small; // 16px on mobile
+        line-height: 1.5;
+        color: $color-text-muted;
+        text-wrap: balance; // even line lengths when the labels get narrow
+
+        @include mq-tab {
+            font-size: $fs-body; // 18px
+            line-height: 1.56; // 28px
+        }
+    }
+
+    // Tablet and up: one row, 1280px wide, spread out
+    @include mq-tab {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: $space-m;
+        width: 100%;
+        max-width: 80rem; // 1280px
+        padding-top: 0;
+
+        li {
+            flex: 1 1 0; // equal thirds on tablet
+        }
+    }
+
+    @include mq-laptop {
+        li {
+            flex: 0 1 auto; // sized to content, spread out like the mockup
+            gap: $space-m; // 24px
+        }
+    }
+}
+
+.about-stat-number {
+    flex-shrink: 0; // the number never gets squeezed into its label
+    min-width: 5.75rem; // wide enough for "96%", so all three labels line up
+    font-size: 2.5rem; // 40px while stacked on mobile
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+
+    @include mq-tab {
+        min-width: 0;
+        font-size: $fs-display-mobile; // 48px
+    }
+
+    @include mq-laptop {
+        font-size: $fs-display; // 80px
+        line-height: 1.025; // 82px
+    }
+}
