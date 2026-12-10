@@ -90,9 +90,8 @@
 // Stats — number beside its label at every size
 .about-stats {
     @extend %flatten;
-    @include flex($d: column, $ai: flex-start, $gap: 4.375rem); // 70px
-    width: 100%;
-    max-width: 36rem; // same edges as the photos above
+    @include flex($d: column, $ai: flex-start, $gap: $space-m); // 24px, keeps the three stats reading as one group
+    width: auto; // shrinks to fit, so the stacked stats sit centred on mobile
     padding-top: 2.4375rem; // 39px, space above the first stat on mobile
     list-style: none;
     text-align: left;
@@ -104,10 +103,15 @@
     p {
         @extend %flatten;
         max-width: 12.0625rem; // 193px
-        font-size: $fs-body; // 18px
-        line-height: 1.56; // 28px
+        font-size: $fs-small; // 16px on mobile
+        line-height: 1.5;
         color: $color-text-muted;
         text-wrap: balance; // even line lengths when the labels get narrow
+
+        @include mq-tab {
+            font-size: $fs-body; // 18px
+            line-height: 1.56; // 28px
+        }
     }
 
     // Tablet and up: one row, 1280px wide, spread out
@@ -116,6 +120,7 @@
         justify-content: space-between;
         align-items: center;
         gap: $space-m;
+        width: 100%;
         max-width: 80rem; // 1280px
         padding-top: 0;
 
@@ -134,14 +139,15 @@
 
 .about-stat-number {
     flex-shrink: 0; // the number never gets squeezed into its label
-    min-width: 6.25rem; // 100px, keeps the labels lined up on mobile
-    font-size: $fs-display-mobile; // 48px
+    min-width: 5.75rem; // wide enough for "96%", so all three labels line up
+    font-size: 2.5rem; // 40px while stacked on mobile
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: -0.04em;
 
     @include mq-tab {
         min-width: 0;
+        font-size: $fs-display-mobile; // 48px
     }
 
     @include mq-laptop {

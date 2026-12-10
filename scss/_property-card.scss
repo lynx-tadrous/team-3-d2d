@@ -82,7 +82,7 @@
 
                 &__meta {
                     @extend %flatten;
-                    @include flex(row, flex-start, center, nowrap, $space-xs);
+                    @include flex(row, flex-start, center, wrap, $space-xs); // wraps onto a second line on small cards
                     font-size: $fs-small;
                     color: $color-text-muted;
                 }

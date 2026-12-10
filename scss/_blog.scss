@@ -1,6 +1,109 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Discover the art of considered living
+// Discover the art of considered living — 3 article cards
 // Page: Home
 // Owner: Lynx
+
+.blog {
+    @include flex($d: column, $gap: $space-l); // 48px
+    padding: 2.8125rem 0.75rem; // 45px / 12px on mobile
+
+    h2 {
+        @extend %section-title;
+        max-width: 29.4375rem; // two lines on smaller screens
+
+        // One line from laptop up
+        @include mq-laptop {
+            max-width: none;
+        }
+    }
+
+    @include mq-tab {
+        padding: 6rem $padding;
+    }
+}
+
+.blog-list {
+    @include grid(1, $space-s); // 16px
+    width: 100%;
+    max-width: 36rem; // fills the phone width, stops growing on large phones
+
+    @include mq-tab {
+        @include grid(3, $space-s);
+        max-width: 100.8125rem; // 1613px
+    }
+
+    // Desktop: 416px cards spread across the row, as in the mockup
+    @include mq-desktop {
+        grid-template-columns: repeat(3, minmax(0, 26rem));
+        justify-content: space-between;
+    }
+}
+
+.blog-card {
+    padding: 0.5rem; // 8px
+    border: 1px solid $color-surface;
+    border-radius: $radius;
+
+    > img {
+        width: 100%;
+        aspect-ratio: 400 / 270;
+        border-radius: 0.75rem; // 12px
+        object-fit: cover;
+    }
+}
+
+.blog-card-body {
+    @include flex($d: column, $ai: flex-start, $gap: 0.75rem); // 12px
+    padding: 1.25rem 0.25rem 0.5rem; // 20px above, lines up with the photo edge on mobile
+
+    @include mq-laptop {
+        padding: 1.25rem 0.75rem 1rem; // 12px sides on desktop
+    }
+
+    h3 {
+        @extend %flatten;
+        font-size: $fs-small; // 16px
+        font-weight: 500;
+        line-height: 1.4;
+
+        @include mq-laptop {
+            font-size: 1.25rem; // 20px
+        }
+    }
+}
+
+// Category pill
+.blog-tag {
+    @extend %flatten;
+    padding: 0.125rem 0.625rem; // 2px 10px
+    border-radius: $radius-pill;
+    background-color: $color-surface;
+    color: $color-text-muted-surface;
+    font-size: $fs-small;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+// Author photo, name and date
+.blog-meta {
+    @extend %flatten;
+    @include flex($jc: flex-start, $gap: $space-xs); // 8px
+    width: 100%;
+    margin-top: 1.25rem; // 12 + 20 = 32px below the title
+    color: $color-text-muted;
+    font-size: $fs-small;
+    font-weight: 500;
+
+    img {
+        width: 2.5rem; // 40px
+        height: 2.5rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    time {
+        margin-left: auto; // pushes the date to the right
+    }
+}
