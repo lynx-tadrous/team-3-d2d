@@ -99,3 +99,7 @@ styles/
 *.swp
 *.vi
 *~
+# Generated CSS
+css/
+*.css
+*.css.map

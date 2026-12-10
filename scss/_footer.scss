@@ -1,6 +1,232 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Footer — newsletter, links, address bar
-// Page: All pages
-// Owner: ____
+.site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2rem $space-s 0;
+    color: $color-light;
+    background: $color-primary-dark;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 1rem;
+    max-width: 75rem;
+    margin: 0 auto;
+}
+
+.newsletter {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+}
+
+.newsletter h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.newsletter p {
+    margin: 0 0 0.75rem;
+}
+
+.newsletter-form {
+    max-width: 24rem;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.newsletter-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.newsletter-input {
+    @include flex($jc: space-between, $gap: 0.25rem);
+    padding: 0.25rem;
+    background: $color-primary-dark;
+    border: 1px solid $color-light;
+    border-radius: 0.25rem;
+}
+
+.newsletter-input input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.65rem 0.4rem;
+    color: $color-light;
+    background: transparent;
+    border: 0;
+}
+
+.newsletter-input input::placeholder {
+    color: $color-light;
+    opacity: 1;
+}
+
+.newsletter-input button {
+    flex-shrink: 0;
+    padding: 0.65rem 0.85rem;
+    color: $color-primary-dark;
+    background: $color-light;
+    border: 0;
+    border-radius: 0.125rem;
+}
+
+.newsletter-status:empty {
+    display: none;
+}
+
+.newsletter-status:not(:empty) {
+    padding-top: 0.5rem;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    @extend %flatten;
+    list-style: none;
+}
+
+.footer-links,
+.footer-contact {
+    grid-row: 3;
+}
+
+.footer-links a,
+.footer-contact a {
+    display: inline-block;
+    padding: 0.35rem 0;
+}
+
+.footer-logo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    color: $color-light;
+    background: linear-gradient(180deg, $color-light 15%, $color-primary 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(4rem, 24vw, 9rem);
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    line-height: 0.9;
+    text-align: center;
+}
+
+.footer-building {
+    width: calc(100% + 2rem);
+    max-width: none;
+    margin: 0 -1rem;
+}
+
+.footer-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: $space-s;
+    color: $color-light;
+    background: $color-primary-dark;
+    border-radius: 0.25rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+@media (max-width: 47.99em) {
+    .site-footer {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        order: 1;
+    }
+
+    .footer-building {
+        order: 2;
+        margin-top: 1rem;
+    }
+}
+
+@media (min-width: $tablet) {
+    .site-footer {
+        min-height: clamp(34rem, 62vw, 75rem);
+        padding: clamp(2rem, 5vw, 5rem) 2rem 0;
+    }
+
+    .footer-content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .newsletter {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .footer-links,
+    .footer-contact {
+        grid-row: 1;
+    }
+
+    .footer-links {
+        grid-column: 1;
+    }
+
+    .footer-contact {
+        grid-column: 3;
+        justify-self: end;
+    }
+
+    .footer-logo {
+        font-size: clamp(8rem, 22vw, 26rem);
+    }
+
+    .footer-building {
+        position: absolute;
+        z-index: -1;
+        left: 0;
+        top: 34%;
+        width: 100%;
+        margin: 0;
+    }
+
+    .footer-bottom {
+        @include flex($jc: space-between, $gap: 1rem);
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        bottom: 9%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0.6rem $space-s;
+    }
+}
+
+.site-footer a {
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom address {
+    font-style: normal;
+}
+
+.site-footer .newsletter-status {
+    min-height: 1.5rem;
+}
