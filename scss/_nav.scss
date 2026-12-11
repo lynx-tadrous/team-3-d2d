@@ -1,6 +1,17 @@
 @use 'variables' as *;
-@use 'mixins' as *;
 
-// Main nav + mobile menu (open state in Figma)
-// Page: All pages
-// Owner: ____
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.site-footer a:focus-visible,
+.site-footer button:focus-visible,
+.site-footer input:focus-visible {
+    outline: 3px solid $color-light;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px $color-text;
+}
+
+@media (min-width: $tablet) {
+    .header-inner {
+        width: min(90%, 75rem);
+    }
+}

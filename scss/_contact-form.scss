@@ -1,6 +1,162 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Tell us what you're looking for — enquiry form
-// Page: Contact
-// Owner: ____
+.contact-page {
+    .contact-form {
+        padding: 2rem $padding 3rem;
+        background: $color-surface;
+    }
+
+    .contact-form-inner {
+        max-width: 68rem;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .contact-video {
+        display: block;
+        width: min(100%, 55rem);
+        aspect-ratio: 1.96;
+        margin: 0 auto 1.75rem;
+        border-inline: clamp(.75rem, 3vw, 2.5rem) solid $color-text;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .contact-form h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        letter-spacing: -.035em;
+    }
+
+    .contact-form p {
+        margin: 0 0 1rem;
+    }
+
+    .contact-action {
+        display: flex; // Call is a link, Send is a button; both centre their text
+        align-items: center;
+        justify-content: center;
+        min-height: 3.5rem;
+        border: 0;
+        padding: .625rem 1.5rem;
+        background: $color-primary;
+        color: $color-light;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+
+        #{$link-hover-selector} {
+            background-color: $color-primary-dark;
+        }
+    }
+
+    .contact-call {
+        width: 100%;
+        margin: 1.5rem 0 2.25rem;
+        font-size: 1.25rem;
+    }
+
+    .contact-enquiry {
+        text-align: left;
+    }
+
+    .contact-field {
+        margin: 0 0 1.25rem;
+        border: 1px solid $color-text-muted;
+        padding: 0;
+        background: $color-light;
+
+        &:focus-within {
+            outline: 2px solid $color-primary;
+            outline-offset: 2px;
+        }
+
+        input,
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 3.75rem;
+            border: 0;
+            padding: .875rem;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+
+            &::placeholder {
+                color: $color-text-muted;
+                font-size: .875rem;
+                font-weight: 300;
+                opacity: 1;
+            }
+
+            &:focus::placeholder {
+                opacity: 0;
+            }
+        }
+
+        textarea {
+            min-height: 7rem;
+            resize: vertical;
+        }
+    }
+
+    .contact-interests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem 1.75rem;
+        margin: 0 0 .75rem;
+        border: 0;
+        padding: 0;
+    }
+
+    .contact-interests label,
+    .contact-enquiry-actions label {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 2rem;
+        font-weight: 600;
+    }
+
+    .contact-enquiry input[type='checkbox'] {
+        width: 1.65rem;
+        height: 1.65rem;
+        accent-color: $color-primary;
+    }
+
+    .contact-enquiry-actions {
+        display: grid;
+        gap: 1.5rem;
+        justify-items: start;
+
+        .contact-action {
+            width: min(16rem, 100%);
+            justify-self: center;
+        }
+    }
+
+    @include mq-tab {
+        .contact-form-inner {
+            text-align: left;
+        }
+
+        .contact-video {
+            margin-bottom: 3.5rem;
+        }
+
+        .contact-call {
+            margin-top: 0;
+        }
+
+        .contact-enquiry-actions {
+            grid-template-columns: 1fr min(17rem, 40%);
+            align-items: center;
+
+            .contact-action {
+                width: 100%;
+            }
+        }
+    }
+}

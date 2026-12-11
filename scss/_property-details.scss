@@ -3,4 +3,256 @@
 
 // Gallery, stats, description, highlights, amenities, agent form
 // Page: Property Details
-// Owner: ____
+// Owner: Matthew
+
+.property-bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-s;
+    margin-top: $space-l;
+
+    @include mq-tab {
+        grid-template-columns: 2fr 1fr;
+        gap: $space-l;
+    }
+
+    figure {
+        @extend %flatten;
+        overflow: hidden;
+        border-radius: 0.75rem;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    &__primary {
+        aspect-ratio: 16 / 10;
+    }
+
+    &__secondary {
+        display: none;
+
+        @include mq-tab {
+            @include grid(2, $space-s);
+        }
+    }
+}
+
+.property-layout {
+    margin-top: $space-m;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-l;
+    grid-template-areas:
+        'overview'
+        'specs'
+        'amenities'
+        'gallery'
+        'inquiry';
+
+    @include mq-laptop {
+        grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
+        align-items: start;
+        margin-top: $space-l;
+        grid-template-areas:
+            'specs inquiry'
+            'overview inquiry'
+            'amenities inquiry'
+            'gallery inquiry';
+    }
+
+    &__specs {
+        grid-area: specs;
+    }
+
+    &__overview {
+        grid-area: overview;
+    }
+
+    &__amenities {
+        grid-area: amenities;
+    }
+
+    &__gallery {
+        grid-area: gallery;
+    }
+
+    &__inquiry {
+        grid-area: inquiry;
+
+        @include mq-laptop {
+            position: sticky;
+            top: $space-m;
+        }
+    }
+}
+
+.specs-bar {
+    @extend %flatten;
+    @include grid(2, $space-s);
+    padding: $space-s 0;
+    border-top: 1px solid $color-border;
+    border-bottom: 1px solid $color-border;
+
+    @include mq-tab {
+        @include grid(4, $space-s);
+    }
+
+    dd {
+        @extend %flatten;
+        @include flex(row, flex-start, center, nowrap, $space-xs);
+        font-weight: 500;
+        font-size: $fs-small;
+        color: $color-text;
+    }
+}
+
+.property-copy {
+    h2 {
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 500;
+        line-height: 1.2;
+        margin-bottom: $space-s;
+    }
+
+    h3 {
+        font-size: clamp(1.25rem, 2vw, 1.5rem);
+        font-weight: 500;
+        margin: $space-m 0 $space-xs;
+    }
+
+    p {
+        font-size: $fs-small;
+        line-height: 1.65;
+        color: $color-text-muted;
+        margin-bottom: $space-s;
+    }
+}
+
+.highlights-list {
+    padding-left: 1.25rem;
+    color: $color-text-muted;
+    line-height: 1.8;
+    font-size: $fs-small;
+}
+
+.amenities-grid {
+    @extend %flatten;
+    list-style: none;
+    display: grid;
+    @include grid(2, $space-s);
+    margin-top: $space-s;
+
+    @include mq-tab {
+        @include grid(4, $space-s);
+    }
+
+    &__item {
+        @include flex(row, flex-start, center, nowrap, $space-s);
+        padding: $space-s;
+        border: 1px solid $color-border;
+        border-radius: 0.625rem;
+        font-size: $fs-small;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+}
+
+.showcase-grid {
+    @include grid(1, $space-s);
+    margin-top: $space-s;
+
+    @include mq-tab {
+        @include grid(2, $space-s);
+    }
+
+    &__item {
+        @extend %flatten;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        aspect-ratio: 4 / 3;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+}
+
+.inquiry-card {
+    @extend %flatten;
+    padding: $space-m;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background-color: $color-light;
+
+    &__agent {
+        @include flex(row, flex-start, center, nowrap, $space-s);
+        margin-bottom: $space-m;
+    }
+
+    &__avatar {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    &__name {
+        @extend %flatten;
+        font-size: $fs-lead;
+        font-weight: 600;
+    }
+
+    &__role {
+        @extend %flatten;
+        font-size: $fs-small;
+        color: $color-text-muted;
+    }
+}
+
+.inquiry-form {
+    @include flex(column, flex-start, stretch, nowrap, $space-s);
+
+    // Full-width SUBMIT button, uses the shared .button styles
+    &__submit {
+        width: 100%;
+    }
+
+    .form-field {
+        @include flex(column, flex-start, stretch, nowrap, 0.375rem);
+
+        label {
+            font-size: $fs-small;
+            font-weight: 500;
+            color: $color-text;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            border: 1px solid $color-text-muted; // 7:1, clearly visible input edge
+            border-radius: 0.5rem;
+            font-size: $fs-small;
+            color: $color-text;
+            background-color: $color-light;
+            transition: border-color 0.2s ease;
+
+            &::placeholder {
+                color: $color-text-muted;
+            }
+
+            &:hover {
+                border-color: $color-primary;
+            }
+        }
+    }
+}

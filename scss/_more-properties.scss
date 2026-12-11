@@ -3,4 +3,25 @@
 
 // More places worth discovering
 // Page: Property Details
-// Owner: ____
+// Owner: Matthew
+
+.related-listings {
+    margin-top: $space-xl;
+    margin-bottom: $space-xl;
+
+    &__title {
+        text-align: center;
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 500;
+        max-width: 22ch;
+        margin: 0 auto $space-l;
+    }
+}
+
+.cards-grid {
+    @include grid(1, $space-m);
+
+    @include mq-tab {
+        @include grid(3, $space-l);
+    }
+}

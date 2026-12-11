@@ -4,3 +4,97 @@
 // Hero — where exceptional places become home
 // Page: Home
 // Owner: Lynx
+
+.hero {
+    @include flex($d: column, $jc: space-between);
+    min-height: 100vh;
+    padding: $space-xxl $padding $space-l;
+    background: $gradient-hero;
+    color: $color-light;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    h1 {
+        @extend %flatten;
+        max-width: 14ch;
+        font-size: $fs-display-mobile;
+
+        @include mq-tab {
+            max-width: none;
+            font-size: $fs-display;
+        }
+    }
+
+    .hero-accent {
+        display: block;
+        color: $color-blue-tint;
+    }
+
+    .hero-rating {
+        @extend %flatten;
+    }
+
+    .scroll-cue {
+        padding: $space-xs $space-s;
+        background-color: $color-light;
+        border-radius: $radius-pill;
+        color: $color-text;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+}
+
+.hero-content {
+    @include flex($d: column, $gap: $space-l);
+
+    :focus-visible {
+        outline-color: $color-light;
+    }
+}
+
+.hero-content,
+.scroll-cue {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-rating {
+    @include mq-tab {
+        order: -1;
+    }
+}
+
+.hero-buildings {
+    @include flex($jc: flex-end, $ai: flex-end, $gap: 0);
+    width: 100vw;
+    pointer-events: none;
+
+    img {
+        flex-shrink: 0;
+        width: 140%;
+        max-width: none;
+    }
+
+    .hero-building-mirror {
+        display: none;
+        transform: scaleX(-1);
+    }
+
+    @include mq-tab {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        justify-content: space-between;
+
+        img {
+            width: 50%;
+        }
+
+        .hero-building-mirror {
+            display: block;
+        }
+    }
+}

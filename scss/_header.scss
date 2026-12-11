@@ -1,6 +1,110 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-// Site header — logo, nav bar
-// Page: All pages
-// Owner: ____
+.site-header {
+    position: relative;
+    z-index: 5;
+    padding: 0.75rem $space-s;
+    color: $color-light;
+    background: $color-primary;
+}
+
+.header-inner {
+    @include flex($jc: space-between, $gap: 2rem);
+    position: relative;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 0.75rem $space-s;
+    background: $color-primary-dark;
+    border-radius: 0.25rem;
+}
+
+.header-logo {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+
+.menu-toggle {
+    @include flex($jc: center, $gap: 0.5rem);
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    color: $color-light;
+    border: 0;
+    background: transparent;
+}
+
+.menu-icon {
+    width: 1.5rem;
+    height: 0.8rem;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+}
+
+.main-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: $space-s;
+    background: $color-primary-dark;
+}
+
+body.show .main-navigation {
+    display: block;
+}
+
+.main-navigation ul {
+    @extend %flatten;
+    list-style: none;
+}
+
+.main-navigation a {
+    display: block;
+    padding: 0.65rem 0;
+}
+
+@media (min-width: $tablet) {
+    .site-header {
+        padding: 1rem 0;
+    }
+
+    .header-inner {
+        width: 67%;
+        padding: 0.75rem 1.25rem;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .main-navigation {
+        display: block;
+        position: static;
+        padding: 0;
+    }
+
+    .main-navigation ul {
+        @include flex($jc: flex-end, $gap: 2rem);
+    }
+
+    .main-navigation a {
+        padding: 0.5rem 0;
+        text-transform: uppercase;
+    }
+}
+
+.logo-mark {
+    font-size: 0.6em;
+    vertical-align: super;
+}
+
+.site-header a {
+    text-decoration: none;
+}
+
+.site-header a:hover {
+    text-decoration: underline;
+}
