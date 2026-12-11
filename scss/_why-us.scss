@@ -8,14 +8,12 @@
 // Desktop: three staggered cards rise out from behind the building photo.
 // The stagger is in vw so cards and photo scale together.
 
-$why-us-sky: #0B62B1; // background blue from the mockup (decoration only)
-
 .why-us {
     @include flex($d: column, $gap: 0.875rem); // 14px on mobile
     position: relative;
     overflow: hidden;
     padding-top: $space-xl;
-    background: linear-gradient(to bottom, $color-light 0%, $why-us-sky 32%);
+    background: linear-gradient(to bottom, $color-light 0%, $color-sky 32%);
     text-align: center;
 
     h2 {

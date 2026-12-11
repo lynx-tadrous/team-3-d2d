@@ -34,7 +34,7 @@
 
 .faq-item {
     padding: $space-m; // 24px
-    border: 1px solid #E6E6E6; // light divider from the mockup (decoration)
+    border: 1px solid $color-border;
     border-radius: $radius;
 
     summary {
@@ -76,7 +76,7 @@
     p {
         @extend %flatten;
         margin-top: $space-s; // 16px
-        color: #333333; // body grey from the mockup, AAA on white
+        color: $color-text-body;
         font-size: $fs-small;
         line-height: 1.5;
 
