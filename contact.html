@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles/styles.css">
     <script src="scripts/script.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="contact-page">
 
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -34,19 +34,61 @@
 
     <main id="main" tabindex="-1">
 
-        <!-- Contact intro-->
         <section class="contact-hero" aria-labelledby="contact-title">
-            <h1 id="contact-title"><span>Let's find your</span> next place</h1>
+            <h1 id="contact-title"><span>let’s find your</span> next place</h1>
         </section>
 
-        <!-- Enquiry -->
+        <section class="contact-intro" aria-labelledby="contact-intro-title">
+            <h2 id="contact-intro-title">Contact Us</h2>
+            <p>Lando is a Vancouver-based real estate brand built around a simple idea: finding the right home starts with knowing the neighbourhood. We help buyers and sellers make informed decisions with local market insight, clear communication, and guidance that reflects what matters to them.</p>
+            <p>Whether you’re buying your first home, selling a property, or exploring a new neighbourhood, we take the time to understand your goals and help you plan your next move.</p>
+            <h3>Our Vision</h3>
+            <p>To be the real estate brand Vancouver residents turn to when they’re ready for their next chapter.</p>
+            <h3>Our Mission</h3>
+            <p>To make buying and selling real estate easier to navigate through honest advice, local expertise, and personal service.</p>
+            <p class="contact-intro-closing">At Lando Real Estate, we love helping people find a place that feels like home. We take the time to understand what matters to you and share what we know about Vancouver’s neighbourhoods and housing market. Whether you’re buying or selling, you can count on us for honest advice and personal support at every step.</p>
+        </section>
+
         <section class="contact-form" aria-labelledby="form-title">
-            <h2 id="form-title">Tell us what you're looking for</h2>
-        </section>
+            <div class="contact-form-inner">
+                <video class="contact-video" controls playsinline preload="none"
+                    poster="images/contact-assets/consultation.webp" aria-label="Lando client testimonial">
+                    <source src="images/contact-assets/testimony.mp4" type="video/mp4">
+                    Your browser does not support embedded video.
+                </video>
+                <h2 id="form-title">Get started with LANDO</h2>
+                <p>Connect with us to get answers to all your questions. You can call or email us.</p>
+                <a class="contact-action contact-call" href="tel:+16045550199">Call</a>
 
-        <!-- Answers -->
-        <section class="faq" aria-labelledby="faq-title">
-            <h2 id="faq-title">Answers for your journey</h2>
+                <form class="contact-enquiry" action="#" method="post">
+                    <p>Or send us a message.</p>
+                    <div class="contact-field">
+                        <label class="screen-reader-text" for="contact-name">Name</label>
+                        <input id="contact-name" placeholder="Name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="contact-field">
+                        <label class="screen-reader-text" for="contact-email">Email</label>
+                        <input id="contact-email" placeholder="Email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="contact-field">
+                        <label class="screen-reader-text" for="contact-phone">Phone number</label>
+                        <input id="contact-phone" placeholder="Phone number" name="phone" type="tel" autocomplete="tel">
+                    </div>
+                    <div class="contact-field">
+                        <label class="screen-reader-text" for="contact-message">Message</label>
+                        <textarea id="contact-message" placeholder="Message" name="message" rows="4" required></textarea>
+                    </div>
+                    <fieldset class="contact-interests">
+                        <legend class="screen-reader-text">I’m interested in</legend>
+                        <label><input type="checkbox" name="buying" value="yes"> Buying</label>
+                        <label><input type="checkbox" name="selling" value="yes"> Selling</label>
+                    </fieldset>
+                    <div class="contact-enquiry-actions">
+                        <label><input type="checkbox" name="consent" required> Consent to contact*</label>
+                        <button class="contact-action" type="submit">Send</button>
+                    </div>
+                </form>
+            </div>
         </section>
     </main>
 
