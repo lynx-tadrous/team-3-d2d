@@ -15,10 +15,21 @@ $color-surface: #F2F2F2;              // cards, pills, form backgrounds
 $color-text: #000000;
 $color-text-muted: #595959;           // secondary text on white
 $color-text-muted-surface: #515151;   // secondary text on $color-surface
+$color-text-body: #333333;            // FAQ answers, AAA on white
+$color-sky: #0B62B1;                  // why-us background blue (decoration only)
+$color-border: #E5E5E5;               // light dividers and card outlines (decoration only)
 
 // Gradients
 $gradient-hero: linear-gradient(to bottom, $color-primary 0%, $color-primary 55%, $color-secondary 100%);
 $gradient-section: linear-gradient(to bottom, $color-light, #2896D2);
+
+// Overlays that keep text readable on photos
+$scrim-property-hero: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.15) 38%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.65) 100%);
+$scrim-card-bottom: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%);
+$fade-showreel: linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 50%, $color-light 88%);
+
+// Shadows
+$shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.08);
 
 // Type scale — nothing below 1rem (16px)
 $fs-display-mobile: 3rem;      // 48px
