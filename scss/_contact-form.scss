@@ -34,6 +34,9 @@
     }
 
     .contact-action {
+        display: flex; // Call is a link, Send is a button; both centre their text
+        align-items: center;
+        justify-content: center;
         min-height: 3.5rem;
         border: 0;
         padding: .625rem 1.5rem;
@@ -41,9 +44,11 @@
         color: $color-light;
         font-weight: 700;
         text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
 
-        &:disabled {
-            cursor: not-allowed;
+        #{$link-hover-selector} {
+            background-color: $color-primary-dark;
         }
     }
 
@@ -130,11 +135,6 @@
             width: min(16rem, 100%);
             justify-self: center;
         }
-    }
-
-    #contact-availability {
-        margin: .75rem 0 0;
-        color: $color-text-muted-surface;
     }
 
     @include mq-tab {
